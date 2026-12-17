@@ -26,12 +26,12 @@ def prepare_ingredients(data: Path = DATA) -> None:
     name = row["replaced"]
     number = int(row["id"])
     if raw in mapping:
-        raise ValueError(f"Duplicate ingredient name: {raw}")
+      raise ValueError(f"Duplicate ingredient name: {raw}")
     source = "original"
     if GF.search(raw):
         number = split.get(number, number)
         if not GF.search(name):
-            name = "gluten-free " + name
+          name = "gluten-free " + name
         source = "gf_label"
     mapping[raw] = (name, number, source)
 
@@ -57,7 +57,7 @@ def prepare_ingredients(data: Path = DATA) -> None:
   output = data / "PP_ingredients.csv"
   with write_rows(output, FIELDS) as writer:
     for raw, (name, number, source) in mapping.items():
-        writer.writerow(dict(raw_ingr=raw, replaced=name, id=number, source=source))
+      writer.writerow(dict(raw_ingr=raw, replaced=name, id=number, source=source))
 
   print(f"{output.name}: {len(mapping)} names, {len(by_id)} unique ingredient IDs")
 
