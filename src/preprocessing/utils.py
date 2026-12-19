@@ -21,7 +21,7 @@ def parse_ingredients(row):
   if not isinstance(names, list) or not names or not all(
     isinstance(name, str) and name.strip() for name in names
   ):
-    raise ValueError(f"Niepoprawne składniki przepisu {row['id']}")
+    raise ValueError(f"Invalid ingredients for recipe {row['id']}")
   return names
 
 
