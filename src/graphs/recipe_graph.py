@@ -1,10 +1,14 @@
+from algorithms.coverage import ingredients_coverage
+
+import heapq
+
 class RecipeGraph:
   def __init__(self):
     self.recipe_to_ingredients = {}
     self.ingredient_to_recipes = {}
     self.recipe_to_users = {}
     self.user_to_recipes = {}
-    
+
   def add_ingredient_edge(self, recipe_id: int, ingredient_id: int):
     if recipe_id not in self.recipe_to_ingredients:
       self.recipe_to_ingredients[recipe_id] = set()
@@ -52,3 +56,27 @@ class RecipeGraph:
     )
 
     return ingredient_edges + rating_edges
+
+  def get_top_recipes_by_coverage(self, selected_ingredients: set[int], k: int = 50):
+    coverage_scores = {}
+
+    if k <= 0:
+      return {}
+
+    for recipe_id, recipe_ingredients in self.recipe_to_ingredients.items():
+      coverage = ingredients_coverage(selected_ingredients, recipe_ingredients)
+
+      if coverage > 0:
+        coverage_scores[recipe_id] = coverage
+
+    if not coverage_scores:
+      return {}
+
+    top_scores = heapq.nlargest(k, coverage_scores.values())
+    threshold = top_scores[-1]
+
+    return {
+      recipe_id: coverage
+      for recipe_id, coverage in coverage_scores.items()
+      if coverage >= threshold
+    }
